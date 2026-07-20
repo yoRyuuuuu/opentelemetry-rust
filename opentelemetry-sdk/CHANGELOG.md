@@ -30,6 +30,10 @@
 - Fixed asynchronous counters (`ObservableCounter`, `ObservableUpDownCounter`)
   using delta temporality reporting incorrect deltas when observed attributes
   were recorded in an unsorted key order.
+- Fixed `cargo test` failing to compile with default features (i.e. without
+  `--all-features`): `LogBatch::len()` was gated behind `#[cfg(test)]` only,
+  but its sole caller was additionally gated behind the non-default
+  `testing` feature, so it was flagged as dead code under `#![deny(warnings)]`.
 
 ## 0.32.1
 
